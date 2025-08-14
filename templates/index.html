@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block head %}
+<title>Stock Price Simulator</title>
+<link rel="stylesheet" href="style.css">
+{% endblock %}
+
+{% block body %}
+<h1>Stock Price Simulator</h1>
+<form action="/" method="POST">
+  <label for="sp">Starting Price: </label><br>
+  <input type="number" name="sp" id="sp"><br>
+  <label for="vol">Volatility: </label><br>
+  <input type="number" min="0" max="1" step="any" name="vol" id="vol"><br>
+  <label for="drift">Drift: </label><br>
+  <input type="number" step="any" name="drift" id="drift"><br>
+  <label for="days">Number of days: </label><br>
+  <input type="number" name="days" min="1" id="days"><br>
+  <label for="sim">Number of simulations: </label><br>
+  <input type="number" name="sim" min="1" id="sim"><br>
+  <button type="submit">
+    Simulate!
+  </button>
+</form>
+<h2>Simulation Result</h2>
+<img src="{{ plot_url }}" alt="Simulation Plot" width="800">
+{% endblock %}

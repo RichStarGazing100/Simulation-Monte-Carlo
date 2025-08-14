@@ -1,5 +1,6 @@
 numpy
 matplotlib
 plotly
+flask
 pandas
 yfinance

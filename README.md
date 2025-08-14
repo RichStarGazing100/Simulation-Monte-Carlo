@@ -8,5 +8,5 @@
 ```bash
 conda env create -f montecarlo.yml
 conda activate montecarlo
-python main.py
+python app.py
 
