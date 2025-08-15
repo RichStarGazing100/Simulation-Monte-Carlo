@@ -8,16 +8,25 @@
 <h1>Stock Price Simulator</h1>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <form action="/" method="POST">
-  <label for="sp">Starting Price: </label><br>
-  <input type="number" name="sp" id="sp"><br><br>
-  <label for="vol">Volatility: </label><br>
-  <input type="number" step="any" name="vol" id="vol"><br><br>
-  <label for="drift">Drift: </label><br>
-  <input type="number" step="any" name="drift" id="drift"><br><br>
+  <label for="sp">Starting Price: </label>
+  <span class="tooltip">? <span class="tooltip-text"> Stock price at the
+      beginning of the simulation. </span></span><br>
+  <input type="number" name="sp" id="sp" required><br><br>
+  <label for="vol">Volatility: </label>
+  <span class="tooltip">? <span class="tooltip-text"> Annual measurement of the
+      extent to which the prices fluctuate, a high volatility means prices change
+      sharply. Measurement in <a href="https://en.wikipedia.org/wiki/Standard_deviation">
+        standard deviation</a>. <a href="https://en.wikipedia.org/wiki/Volatility_(finance)">
+        Learn more</a></span></span><br>
+  <input type="number" step="any" name="vol" id="vol" required><br><br>
+  <label for="drift">Drift: </label> <span class="tooltip">?
+    <span class="tooltip-text"> Long term tendency of the stock. Measured in
+      absolute term instead of percentage (e.g. 1 means 100% increase)</span></span><br>
+  <input type="number" step="any" name="drift" id="drift" required><br><br>
   <label for="days">Number of Days: </label><br>
-  <input type="number" name="days" min="1" id="days"><br><br>
+  <input type="number" name="days" min="1" id="days" required><br><br>
   <label for="sim">Number of Simulations: </label><br>
-  <input type="number" name="sim" min="1" id="sim"><br>
+  <input type="number" name="sim" min="1" id="sim" value="5" required><br>
   <br><br><br><br>
   <button type="submit">
     Simulate!
