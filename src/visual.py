@@ -17,3 +17,17 @@ def plot_price(price_path,num,display=True):
   else:
     plt.savefig("static/simulation.png")
     plt.close()
+
+def plot_price_dist(dist,display=True):
+  '''Plot distribution of final prices'''
+  plt.figure(figsize=(8, 6))
+  plt.hist(dist)
+  plt.title("Simulated Stock Price Distribution")
+  plt.xlabel("Final stock prices")
+  plt.ylabel("count")
+  if display==True:
+    plt.show()
+  else:
+    plt.savefig("static/simulation2.png")
+    plt.close()
+  

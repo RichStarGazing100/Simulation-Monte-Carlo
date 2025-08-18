@@ -21,15 +21,19 @@
   <input type="number" step="any" name="vol" id="vol" required><br><br>
   <label for="drift">Drift: </label> <span class="tooltip">?
     <span class="tooltip-text"> Long term tendency of the stock. Measured in
-      absolute term instead of percentage (e.g. 1 means 100% increase)</span></span><br>
+      absolute term instead of percentage (e.g. 1 means 100% increase).</span></span><br>
   <input type="number" step="any" name="drift" id="drift" required><br><br>
   <label for="days">Number of Days: </label><br>
   <input type="number" name="days" min="1" id="days" required><br><br>
   <label for="sim">Number of Simulations: </label><br>
   <input type="number" name="sim" min="1" id="sim" value="5" required><br>
   <br><br><br><br>
-  <button type="submit">
-    Simulate!
+  <button type="submit" name="action" value="path">
+    Simulate Price Trends!
+  </button>
+  <br><br>
+  <button type="submit" name="action" value="prices">
+    See Distribution of Final Prices!
   </button>
 </form>
 {% endblock %}

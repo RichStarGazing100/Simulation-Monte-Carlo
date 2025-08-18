@@ -12,8 +12,14 @@ def index():
     days = int(request.form['days']) #number of days
     simulation = int(request.form['sim']) #number of simulations
     x,y = sim.price_path(sp,vol,drift,days,simulation)
-    visual.plot_price(x,simulation,display=False)
-    return render_template("submit.html",plot_url="static/simulation.png")
+    action = request.form.get("action")
+    if action=="prices":
+      print("yes")
+      visual.plot_price_dist(y,display=False)
+      return render_template("price_dist.html",plot_url="static/simulation2.png")
+    if action=="path":
+      visual.plot_price(x,simulation,display=False)
+      return render_template("submit_price.html",plot_url="static/simulation.png")
   else:
     return render_template("index.html")
 
